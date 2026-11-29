@@ -60,7 +60,7 @@ def test_no_args(): # creates a function called test_no_args
 
 
 def test_missing_file(tmp_path): # creates a function called test_missing_files with a parameter called tmp_path
-    r = run_script(str(tmp_path / "nope.csv")) # converts tmp_path into a string then joins the string which is then ran through run_script function with the result being stored inside r
+    r = run_script(str(tmp_path / "nope.csv")) # joins tmp_path and the string and then converts it into a string which is then ran through the run_script function with the result stored in r
     assert r.returncode == 1 # checks r returncode is matching 1
     assert r.stderr != "" # checks r stderr to make sure it isn't empty
 
