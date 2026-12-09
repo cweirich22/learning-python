@@ -81,9 +81,8 @@ except ValueError: # once ValueError is raised, proceed
 
 parser = argparse.ArgumentParser() # creates a parser using argparse which will parse arguments
 parser.add_argument("path") # adds a argument called path
-args = parser.parse_args(["data/receipts_dec04.txt"]) 
-print(args.path) # prints the path to args
-# A17: path
+args = parser.parse_args(["data/receipts_dec04.txt"]) # parses ONLY the list passed in (not the real command line), matches "data/receipts_dec04.txt" to the positional argument "path", and stores the result in a new namespace object called args, so args.path now holds the string "data/receipts_dec04.txt"
+print(args.path) # prints the path to argsargs.path holds the value that was parsed 
 
 # CORRECTIONS:
 # A2: SKU-1042 - prints just the string which is plain text
@@ -91,4 +90,30 @@ print(args.path) # prints the path to args
 # A9: [('SKU-1042',), ('SKU-2210',)] - makes a list of tuples which adds the brackets
 # A12: [] - fetchall makes a list but with no tuples its just an empty list
 # A13: None - never prints an empty tuple, this will just be None
-# A17: data/receipts_dec04.txt - 
+# A17: data/receipts_dec04.txt - this prints the value that was parsed
+
+# PART B: QUESTIONS
+# B1. Why does pythonpath = ["src"] in pyproject.toml let pytest find po_recon, but python -m po_recon.cli still fails? What's the fix in PowerShell?
+# pytest will use the default directories without opening any subfolders, when we use pythonpath = ["src"] it tells pytest to go into the folder. Not sure on the second part of the question.
+# B2. How does return 3 inside main() become the number $LASTEXITCODE shows? What does raise SystemExit(main()) have to do with it?
+# The gets the return which is 3 and SystemExit will use that number as the exit code. Running $LASTEXITCODE will output 3
+# B3. Why does parse_file return a (good, bad) tuple instead of printing the bad lines itself? Why is that easier to test?
+# We can run the test on the entire tuple which includes the good and bad list. In one test we can check both.
+# B4. What does capsys give you in a test? And why does the no-arguments test need pytest.raises(SystemExit) instead of checking what main([]) returns?
+# Not sure what capsys does of the top of my head. No arguments will raise an error right away so we can check for SystemExit knowing the output will be the same everytime.
+# B5. Why does main(argv=None) take argv as a parameter instead of reading sys.argv directly?
+# Not sure.
+
+# PART B: CORRECTIONS
+# B1: `pythonpath = ["src"]` lives in pytest's settings, so **only pytest** reads it. It's not about pytest refusing to look in subfolders. pytest adds `src` to the list
+# of places Python searches for imports. Plain `python` never reads pyproject.toml, so `python -m po_recon.cli` can't find `po_recon`. The fix in PowerShell is
+# `$env:PYTHONPATH = "src"` before the command, which is the first half of your `cli.py` run line.
+# B3: Checking both lists in one test is a side effect, not the reason. The reason is that a function that **returns data** can be tested with a plain `assert good == [...]`
+# and `assert bad == [(3, "...")]`, with no need to capture printed output. It also keeps parsing separate from display: `parse_file` only parses, and `cli.py` decides what
+# to print. That means the same function works in a CLI, a test, or a future report.
+# B4: `capsys` captures everything your code printed during the test. `capsys.readouterr().out` gives it to you as one string, so you can `assert "4 good, 0 bad" in out`.
+# As for `main([])`, it **never returns** anything. argparse sees the missing `path`, raises `SystemExit(2)` inside `parse_args`, and `main` stops right there. Without
+# `pytest.raises(SystemExit)`, that exception crashes the test. With it, you catch the exception and check `excinfo.value.code == 2`.
+# B5: If `main` read `sys.argv` directly, a test would have to fake the real command line. With `argv` as a parameter, a test just calls `main(["somefile.txt"])` or
+# `main([])` and passes in any arguments it wants. When you run the real script, `argv` is `None`, and `parse_args(None)` falls back to the real `sys.argv`. That one
+# parameter is what makes your 4 `test_cli.py` tests possible.
