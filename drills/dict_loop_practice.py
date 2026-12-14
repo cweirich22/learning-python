@@ -29,10 +29,10 @@ print(totals) # prints the totals dictionary
 print(len(totals), totals["SKU-1009"]) # prints the length of the dictionary and the value stored inside SKU-1009
 # D9: 2 5
 
-bins = {"C-03": 8, "A-10": 0, "B-01": 25}
-for code, qty in sorted(bins.items()):
-    if qty > 0:
-        print(f"BIN {code}: {qty}")
+bins = {"C-03": 8, "A-10": 0, "B-01": 25} # stores a dictionary inside bins
+for code, qty in sorted(bins.items()): # loops through the code and qty inside the sorted bins dictionary
+    if qty > 0: # check if the qty is greater than 0
+        print(f"BIN {code}: {qty}") # prints f string with code and qty
 # D10-D11:
 # BIN B-01: 25
 # BIN C-03: 8
