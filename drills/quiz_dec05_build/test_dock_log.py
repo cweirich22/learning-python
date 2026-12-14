@@ -37,27 +37,27 @@ def test_totals_by_dock(): # pytest runs this once
 def test_tmppath_returns_0(tmp_path, capsys): # pytest runs this once
     path = tmp_path / "dock_temp.txt" # creates a temporary file path 
     path.write_text("DOCK-15,SKU-1111,QTY=3\nDOCK-15,SKU-1111,QTY=1\nDOCK-12,SKU-1111,QTY=22\n") # writes the string to the temporary file which creates it
-    result = main([str(path)]) # assigns the result of running the path in main to result which must convert the path to a string
+    result = main([str(path)]) # converts the Path object to a string because argv is a list of strings like a real command line, runs main with it, and stores the exit code in result
     assert result == 0 # checks that result is equal to 0
-    out, err = capsys.readouterr() # unpacks cpsys.readouterr() as out and err 
+    out, err = capsys.readouterr() # reads everything printed during the test and unpacks it into out (normal print output) and err (error output)
     assert "DOCK 15: 4" in out # checks that the string is in out
     assert "DOCK 12: 22" in out # checks that the string is in out
 
 def test_bad_lines_returns_3(tmp_path, capsys): # pytest runs this once
     path = tmp_path / "dock_test.txt" # creates a temporary file path 
     path.write_text("DOCK-,SKU-1111,QTY=1\nDOCK-15,SKU-1111,QTY=3\nDOCK-15,SKU-1111,QTY=1\nDOCK-12,SKU-1111,QTY=22\n") # writes the string to the temporary file which creates it
-    result = main([str(path)]) # assigns the result of running the path in main to result
+    result = main([str(path)]) # converts the Path object to a string because argv is a list of strings like a real command line, runs main with it, and stores the exit code in result
     assert result == 3 # checks that the result is equal to 3
-    out, err = capsys.readouterr() # unpacks cpsys.readouterr() as out and err 
+    out, err = capsys.readouterr() # reads everything printed during the test and unpacks it into out (normal print output) and err (error output)
     assert "line 1: DOCK-,SKU-1111,QTY=1" in out # checks that the string is in out
 
 def test_missing_file_and_no_args(tmp_path): # pytest runs this once
-    path = tmp_path / "nope.txt" # creates a temporary file path but never actually creates the file
-    result = main([str(path)]) # assigns the result of running the path which has a missing file in main to result
+    path = tmp_path / "nope.txt" # joins the file name onto tmp_path, a fresh empty temporary folder pytest gives each test; the file is never created, which makes this the missing-file case
+    result = main([str(path)]) # converts the Path object to a string because argv is a list of strings like a real command line, runs main with it, and stores the exit code in result
     assert result == 1 # checks that the result is equal to 1
     with pytest.raises(SystemExit) as exc: # opens a block and checks that it raises SystemExit as exc
         main([]) # runs main with an empty list so argparse finds the required path missing and raises SystemExit(2)
-    assert exc.value.code == 2 # checks that exc systemexit code is equal to 2
+    assert exc.value.code == 2 # exc.value is the SystemExit that got caught, and .code is its exit code; checks that it equals 2
 
 # PREDICTION:
 # Break the dock_log.py by changing return 3 to return 0 then predict the tests output:
