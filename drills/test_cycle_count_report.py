@@ -13,9 +13,9 @@ SCRIPT = "drills/cycle_count_report.py" # filepath that tests will be run on
 @pytest.mark.parametrize(
     "line, expected", # names of the two values each case provides
     [
-        ("2026-11-18 08:01:10 CC BIN=A3-04 SKU=SKU-1042 EXPECTED=12 COUNTED=10", # the string will run though parse_count_line function and return a dictionary
+        ("2026-11-18 08:01:10 CC BIN=A3-04 SKU=SKU-1042 EXPECTED=12 COUNTED=10", # the string will run through parse_count_line function and return a dictionary
          {"bin": "A3-04", "sku": "SKU-1042", "expected": 12, "counted": 10}), # this is the expected value which will be a match
-        ("2026-11-18 08:02:00 CC BIN=B1-01 SKU=SKU-0077 EXPECTED=5 COUNTED=8", # the string will run though parse_count_line function and return a dictionary
+        ("2026-11-18 08:02:00 CC BIN=B1-01 SKU=SKU-0077 EXPECTED=5 COUNTED=8", # the string will run through parse_count_line function and return a dictionary
          {"bin": "B1-01", "sku": "SKU-0077", "expected": 5, "counted": 8}), # this is the expected value which will be a match
         ("2026-11-18 08:09:02 CC BIN=B1-02 SKU=SKU-3301 EXPECTED=24 COUNTED=", None), # this will return None because counted is missing digits
         ("2026-11-18 08:18:44 CC BIN=C2-08 SKU-9999 EXPECTED=10 COUNTED=10", None), # this will return None because the string is missing "SKU="
@@ -23,7 +23,7 @@ SCRIPT = "drills/cycle_count_report.py" # filepath that tests will be run on
     ],
 )
 def test_parse_count_line(line, expected): # pytest calls this once per case
-    result = parse_count_line(line) # the line is passed into the parse_count_line function and stored isnide result
+    result = parse_count_line(line) # the line is passed into the parse_count_line function and stored inside result
     if expected is None: # checks if expected is None
         assert result is None # makes sure the result is equal to None
     else: # if expected isn't None then 

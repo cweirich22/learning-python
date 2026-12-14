@@ -1,6 +1,6 @@
 # Run: python drills/splitlines_practice.py
 output = "HEADER\nSKU-1 A1 0 5\nSKU-2 A2 3 5\n2 of 4 done.\n" # assigns a string with newlines to output
-lines = output.splitlines() # splitlines is used on output which splits the lines based on \n then assigns the result to lines
+lines = output.splitlines() # splitlines is used on output which splits the lines based on \n and removes it then assigns the result to lines
 print(lines) # prints the list in lines
 # S1: ['HEADER', 'SKU-1 A1 0 5', 'SKU-2 A2 3 5', '2 of 4 done.']
 print(len(lines)) # prints the length of the list in lines 

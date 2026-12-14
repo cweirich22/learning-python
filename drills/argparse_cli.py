@@ -8,7 +8,7 @@ import argparse # loads the argparse module
 def main(): # creates a function called main
     parser = argparse.ArgumentParser(description="PO short report") # creates the parser object; description shows up in the --help text
     parser.add_argument("po_file") # declares one required positional argument; its value is saved as args.po_file (always a string)
-    parser.add_argument("--min-short", type=int, default=1) # declares an optional argument; type=int converts the typed text to an int; deafult=1 is used if it is left out
+    parser.add_argument("--min-short", type=int, default=1) # declares an optional argument; type=int converts the typed text to an int; default=1 is used if it is left out
     args = parser.parse_args() # uses the args provided when running the file in the terminal; if the input is bad then argparse stops and prints the usage line plus the error to stderr
     print(f"file={args.po_file} min_short={args.min_short}") # prints f string with the args.po_file and the min-short integer
     return 0 # hands 0 back to SystemExit

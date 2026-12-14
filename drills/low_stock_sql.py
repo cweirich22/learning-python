@@ -4,7 +4,7 @@ import csv # loads the csv module
 import sqlite3 # loads the sql module
 
 def main(): # creates a function called main
-    if len(sys.argv) != 2: # checks if sys.argv doesn't have exactly two arguments
+    if len(sys.argv) != 2: # checks if sys.argv DOESN'T HAVE JUST THE SCRIPT AND ONE ARGUMENT
         print("usage: python drills/low_stock_sql.py INPUT_CSV", file=sys.stderr) # prints string of the error reasoning to stderr
         sys.exit(2) # 2 = Not exactly one argument
 
@@ -23,14 +23,14 @@ def main(): # creates a function called main
     conn = sqlite3.connect(":memory:") # opens a database only using RAM
     cur = conn.cursor() # the cursor sends SQL and holds the result
 
-    cur.execute("CREATE TABLE inventory (sku TEXT, bin TEXT, on_hand INTEGER, reorder_point INTEGER)") # creates a table called inventory with th following columns and formats: sku TEXT, bin TEXT, on_hand INTEGER, reorder_point INTEGER
+    cur.execute("CREATE TABLE inventory (sku TEXT, bin TEXT, on_hand INTEGER, reorder_point INTEGER)") # creates a table called inventory with the following columns and formats: sku TEXT, bin TEXT, on_hand INTEGER, reorder_point INTEGER
     cur.executemany("INSERT INTO inventory VALUES (?, ?, ?, ?)", records) # takes all the records and adds each row into the inventory table in the format (?, ?, ?, ?)
     conn.commit() # save the inserts
 
     cur.execute("SELECT sku, bin, on_hand, reorder_point FROM inventory WHERE on_hand < reorder_point ORDER BY on_hand, sku") # Goes into inventory and pulls the sku, bin, on_hand, reorder_point ifor the rows that on_hand is less than reorder_point and then sorts each row by on_hand and sku for tiebreakers
 
     print("SKU BIN ON_HAND REORDER_POINT") # prints the string
-    clean_up = cur.fetchall() # gets everything in the inventory table and assigns it to clean_up
+    clean_up = cur.fetchall() # gets the rows that matched the last SELECT
     for sku, bin_code, on_hand, reorder_point in clean_up: # loops through each row in clean_up, pulling all the sku, bin_code, on_hand, reorder_point
         print(sku, bin_code, on_hand, reorder_point) # prints each sku, bin_code, on_hand, reorder_point
 
@@ -54,6 +54,11 @@ if __name__ == "__main__": # only allows main to run from ths script
 # SKU-1042,A3-04,10,15
 # 3 of 5 SKUs below reorder point.
 # 0
+
+# CORRECTIONS: they were printed as one string so there is no commas
+# line two: SKU-4410 B1-03 0 8
+# line three: SKU-3301 B1-02 3 5
+# line four: SKU-1042 A3-04 10 15
 
 # python drills/low_stock_sql.py
 # $LASTEXITCODE
