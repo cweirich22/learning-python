@@ -33,7 +33,7 @@ def main(argv=None): # creates a function called main which sets argv=None which
     bad = [] # stores an empty list in bad
     parser = argparse.ArgumentParser() # creates an argument parser using argparse then assigning it to parser
     parser.add_argument("path") # adds an argument using argument parser called "path"
-    args = parser.parse_args(argv) # parses the argument argv then assigns the path to args
+    args = parser.parse_args(argv) # parses argv (or the real command line when argv is None) and stores the result in args, an object that holds the path as args.path
     path = Path(args.path) # turns the plain string from argparse into a Path then stores the object in path
     if not path.exists(): # checks if the path doesn't exists
         print(f"error: file not found: {path}") # if True, print f string with the path
