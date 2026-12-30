@@ -52,7 +52,7 @@ cur.executemany("INSERT INTO putaway VALUES (?, ?)", [("B-07", 3), ("A-02", 8), 
 cur.execute("SELECT bin_id FROM putaway WHERE qty <= ? ORDER BY qty DESC, bin_id", (args.max_qty,)) # selects the bin_id for the rows where the qty is less than or equal to 6 with the order being largest qty to smallest and bin_id being the tiebreaker A-Z
 print(cur.fetchall()) # creates a list of 1-item tuples
 # W11: [('B-07',)]
-cur.execute("SELECT SUM(qty) FROM putaway WHERE bin_id = ?", ("Z-99",)) # selects the sum of qty for the rows where the bin_id is equal to "Z-99" which is None
+cur.execute("SELECT SUM(qty) FROM putaway WHERE bin_id = ?", ("Z-99",)) # selects the sum of qty for the rows where the bin_id is equal to "Z-99" which is None in a 1-item tuple
 print(cur.fetchone()) # fetches the match which is None and puts it in a 1-item tuple
 # W12: None
 conn.close() # closes the connection
@@ -81,7 +81,7 @@ except subprocess.CalledProcessError as e: # exception for CalledProcessError wh
 # CORRECTIONS:
 # W4: 1 DOCK-01 and 2 DOCK-02 - prints the values separated, not a tuple
 # W12: (None,) - SUM() with no matching rows still returns one row with a NULL in it so fetchone() gives (None,)
-# W14: the line that fails is m = re.match(r"^BIN=(\w-\d+) QTY=(\d+)$", raw). continue skips the rest of the body for the current line
+# W14: the line that fails is bin_id, qty = m.groups(). continue skips the rest of the body for the current line
 # W15: half right. check=True is what makes a non-zero exit raise CalledProcessError. Without it, nothing crashes.
 
 # SCORE: 11/15 FAIL
